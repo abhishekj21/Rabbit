@@ -1,6 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { HiOutlineShoppingBag, HiOutlineUser } from "react-icons/hi";
+import { HiBars3BottomRight } from "react-icons/hi2";
+import SearchBar from "./SearchBar";
+
 const Navbar = () => {
   return (
     <nav className="container mx-auto flex items-center justify-between py-4 px-6">
@@ -45,6 +48,14 @@ const Navbar = () => {
           <span className="absolute -top-1 bg-rabbit-red text-white text-xs rounded-full px-2 py-0.5">
             4
           </span>
+        </button>
+        {/* search */}
+        <div className="overflow-hidden">
+          <SearchBar />
+        </div>
+
+        <button className="md:hidden">
+          <HiBars3BottomRight className="h-6 w-6 text-gray-700" />
         </button>
       </div>
     </nav>
