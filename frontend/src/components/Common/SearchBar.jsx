@@ -4,8 +4,15 @@ const SearchBar = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [isOpen, setIsOpen] = useState(false);
 
+  // 50:32
   const handleSearchToggle = () => {
     setIsOpen(!isOpen);
+  };
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    console.log("Searching for:", searchTerm);
+    setIsOpen(false);
   };
   return (
     <div
@@ -14,7 +21,10 @@ const SearchBar = () => {
       } `}
     >
       {isOpen ? (
-        <form className="relative flex items-center justify-center w-full">
+        <form
+          onSubmit={handleSearch}
+          className="relative flex items-center justify-center w-full"
+        >
           <div className="relative w-1/2">
             <input
               type="text"
